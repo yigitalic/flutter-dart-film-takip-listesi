@@ -74,16 +74,15 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // İstatistik Kartlarını çağırıyoruz
             _buildStatCard('Toplam Film', totalMovies, Colors.blue),
             const SizedBox(height: 10),
             _buildStatCard('İzlenenler', watchedMovies, Colors.green),
             const SizedBox(height: 10),
             _buildStatCard('Favoriler', favoriteMovies, Colors.pink),
             
-            const Spacer(), // Ekranın altına itmek için boşluk bırak
+            const Spacer(),
             
-            // Yönlendirme Butonları (Yan Yana)
+            // Yönlendirme Butonları (Yan Yana
             Row(
               children: [
                 Expanded(

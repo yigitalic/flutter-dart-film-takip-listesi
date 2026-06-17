@@ -22,7 +22,6 @@ class _MovieListScreenState extends State<MovieListScreen> with SingleTickerProv
     _refreshMovies(); // Sayfa açılınca filmleri getir
   }
 
-  // Veritabanından filmleri çekip state'i (ekranı) güncelleyen fonksiyon
   Future<void> _refreshMovies() async {
     final data = await DatabaseHelper.instance.getAllMovies();
     setState(() {

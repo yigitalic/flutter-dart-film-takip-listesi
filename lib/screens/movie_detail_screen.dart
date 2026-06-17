@@ -12,9 +12,9 @@ class MovieDetailScreen extends StatefulWidget {
 }
 
 class _MovieDetailScreenState extends State<MovieDetailScreen> {
-  late Movie currentMovie; // Ekranda göstereceğimiz güncel film nesnesi
-  final _reviewController = TextEditingController(); // Yorum yazma kutusunu kontrol eden araç
-  double _currentRating = 0.0; // Filmin puanı
+  late Movie currentMovie;
+  final _reviewController = TextEditingController();
+  double _currentRating = 0.0;
 
   @override
   void initState() {
@@ -28,14 +28,13 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
   // Filmi veritabanından silen fonksiyon
   void _deleteMovie() async {
     await DatabaseHelper.instance.deleteMovie(currentMovie.id!);
-    if (mounted) Navigator.pop(context); // Silindikten sonra bir önceki sayfaya dön
+    if (mounted) Navigator.pop(context);
   }
 
-  // Kullanıcının yazdığı yorumu ve verdiği puanı kaydeden fonksiyon
   void _saveReviewAndRating() async {
     currentMovie.review = _reviewController.text;
     currentMovie.rating = _currentRating;
-    currentMovie.isWatched = 1; // Yorum yazıldığına göre filmi otomatik "İzlendi" yap
+    currentMovie.isWatched = 1;
     
     await DatabaseHelper.instance.updateMovie(currentMovie); // Veritabanını güncelle
     setState(() {}); // Ekranı yenile

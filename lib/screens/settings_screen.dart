@@ -16,14 +16,14 @@ class SettingsScreen extends StatelessWidget {
           // İptal Butonu
           TextButton(
             onPressed: () {
-              Navigator.pop(ctx); // Pencereyi kapat
+              Navigator.pop(ctx);
             }, 
             child: const Text('İptal')
           ),
           // Sil Butonu
           TextButton(
             onPressed: () async {
-              Navigator.pop(ctx); // Pencereyi kapat
+              Navigator.pop(ctx);
               
               // Veritabanındaki tablonun içini tamamen temizle
               await DatabaseHelper.instance.deleteAllMovies();
@@ -66,7 +66,6 @@ class SettingsScreen extends StatelessWidget {
             title: const Text('Tüm Verileri Sıfırla', style: TextStyle(color: Colors.red)),
             subtitle: const Text('Veritabanındaki her şeyi kalıcı olarak siler'),
             onTap: () {
-              // Tıklandığında üstte yazdığımız fonksiyonu çağır
               _deleteAllData(context);
             },
           ),
